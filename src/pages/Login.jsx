@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import API from '../services/api'; // Connects to your backend axios service
 
 const Login = ({ onLoginSuccess }) => {
   const [email, setEmail] = useState('');
@@ -7,24 +6,22 @@ const Login = ({ onLoginSuccess }) => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
 
-    try {
-      // Sends credentials to your live Render backend API
-      const response = await API.post('/auth/login', { email, password });
-      
-      if (response.data.token) {
-        localStorage.setItem('adminToken', response.data.token);
+    // Simulated local authentication check
+    setTimeout(() => {
+      // Set your preferred admin credentials right here!
+      if (email === 'admin@hyper.com' && password === 'YourSecurePassword123') {
+        localStorage.setItem('adminToken', 'mock-local-secure-token-12345');
         if (onLoginSuccess) onLoginSuccess();
+      } else {
+        setError('Invalid admin credentials. Access Denied.');
       }
-    } catch (err) {
-      setError(err.response?.data?.message || 'Invalid admin credentials. Access Denied.');
-    } finally {
       setLoading(false);
-    }
+    }, 800); // Gives a realistic loading animation feel
   };
 
   return (
@@ -33,7 +30,7 @@ const Login = ({ onLoginSuccess }) => {
         
         <div style={{ textAlign: 'center', marginBottom: '30px' }}>
           <h1 style={{ color: '#38bdf8', fontSize: '28px', margin: '0 0 10px 0', fontWeight: 'bold' }}>Hyper Central</h1>
-          <p style={{ color: '#94a3b8', margin: 0, fontSize: '14px' }}>Secure Core Administration Gateway</p>
+          <p style={{ color: '#94a3b8', margin: 0, fontSize: '14px' }}>Secure Local Administration Gateway</p>
         </div>
 
         {error && (
@@ -54,7 +51,7 @@ const Login = ({ onLoginSuccess }) => {
           </div>
 
           <button type="submit" disabled={loading} style={{ width: '100%', padding: '12px', backgroundColor: loading ? '#64748b' : '#0284c7', color: '#fff', border: 'none', borderRadius: '6px', fontSize: '16px', fontWeight: 'bold', cursor: loading ? 'not-allowed' : 'pointer', transition: 'background-color 0.2s', marginTop: '10px' }}>
-            {loading ? 'Authenticating Terminal...' : 'Initialize Secure Session'}
+            {loading ? 'Verifying Terminal...' : 'Initialize Secure Session'}
           </button>
         </form>
       </div>
